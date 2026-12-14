@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saken Storevik</title>
+<meta name="claude:search" content="Læringsøkt i Rettslære 2 om personvern for grupper på tre eller fire. Hver elev blir ekspert på ett tema, forklarer det for de andre, og gruppa løser en felles case for å åpne et arkivskap. Avsluttes med individuell sluttkontroll. Elevene kan fortsette alene hjemme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: saksmappe fra Datatilsynet. Marineblå blekk, signalgul aksent, mono for saksnummer. Én kolonne, 18px+ tekst. */
+:root{--ink:#14213d;--paper:#eef1f6;--card:#fff;--accent:#e8a200;--accent-ink:#14213d;--ok:#1b7f4b;--bad:#b3261e;--line:#cfd6e4;--muted:#4d5b75;--disp:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8edf7;--paper:#0e1526;--card:#17213a;--accent:#f2b632;--accent-ink:#0e1526;--ok:#5cd08f;--bad:#ff8b82;--line:#2b3a5c;--muted:#a7b5d1;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e8edf7;--paper:#0e1526;--card:#17213a;--accent:#f2b632;--accent-ink:#0e1526;--ok:#5cd08f;--bad:#ff8b82;--line:#2b3a5c;--muted:#a7b5d1;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 80px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stamp{font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--muted)}
+.title{font-size:44px;margin:4px 0 12px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h2{font-size:30px;margin-bottom:8px}
+.card h3{font-size:22px;margin:18px 0 6px}
+.tag{display:inline-block;font-family:var(--mono);font-size:14px;background:var(--accent);color:var(--accent-ink);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.story{border-left:5px solid var(--accent);padding:4px 0 4px 14px;margin:10px 0 16px}
+.law{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:6px;padding:10px 14px;margin:10px 0}
+.law b.h{display:block;font-family:var(--mono);font-size:15px;margin-bottom:4px}
+.law ol{margin:6px 0 0;padding-left:26px}
+.kort{background:color-mix(in srgb,var(--accent) 18%,var(--card));border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:14px 0}
+.kort ul{margin:6px 0 0;padding-left:22px}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:2px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.opt input{margin-top:6px;width:18px;height:18px;flex:none}
+.opt.sel{border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fb{font-size:17px;margin-top:8px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:8px;padding:10px;background:var(--card)}
+textarea{min-height:100px;resize:vertical}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:48px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.sm{min-height:40px;padding:8px 14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.step.done{border-color:var(--ok)}
+.step b{font-family:var(--disp);font-size:22px;display:block}
+.letters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ltr{width:52px;height:60px;display:grid;place-items:center;border:2px dashed var(--line);border-radius:8px;font:700 32px var(--mono)}
+.ltr.got{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.msg{font-weight:700;margin-top:10px}
+.small{font-size:16px;color:var(--muted)}
+.timer{font:700 56px var(--mono);margin:8px 0}
+pre.rep{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;font:500 14px/1.5 var(--mono);max-height:320px;overflow:auto}
+.res{border-collapse:collapse;width:100%}
+.res td,.res th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.crumb{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer;margin-bottom:10px}
+@media (max-width:560px){.title{font-size:36px}.grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="top"><span class="stamp">DATATILSYNET · SAKSMAPPE 2026/0612 · RETTSLÆRE 2</span><span class="stamp" id="who"></span></div>
+  <h1 class="title" id="home" title="Til forsiden">Saken Storevik</h1>
+  <div id="app"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="storevik-v2";
+
+/* ---------- Innhold ---------- */
+var T=[
+{id:0,name:"Hjemmel",pages:"s. 278–283 og 286",
+ intro:"Før noe annet må dere vite hva personvern handler om, og når en behandling er lovlig.",
+ docs:[
+ ["Begreper (art. 4)","<b>Personopplysning</b> er «enhver opplysning om en identifisert eller identifiserbar fysisk person». Det er mye mer enn opplysninger om personlige forhold som er underlagt taushetsplikt etter forvaltningsloven § 13.<br><b>Behandling</b> er «enhver operasjon eller rekke av operasjoner som gjøres med personopplysninger»: innsamling, registrering, lagring, spredning. Deling i sosiale medier og lagring av kameraopptak er behandling.<br>Loven gjelder når opplysningene inngår eller skal inngå i et register (art. 2 nr. 1), for eksempel bilder som kan søkes etter sted eller dato."],
+ ["Unntak","Personvernforordningen gjelder ikke når annet er bestemt i lov (personopplysningsloven § 2 (1) andre punktum). Eksempler: åndsverkloven § 104 om retten til eget bilde og arbeidsmiljøloven kapittel 9. Den gjelder heller ikke ved rent personlige eller familiemessige aktiviteter (personopplysningsloven § 2 (2) bokstav a), som en privat adressebok eller deling i en lukket, liten venne- eller familiegruppe. Deling med hundrevis av venner og venners venner går utover dette."],
+ ["Personvernforordningen art. 6 nr. 1 (utdrag)","Behandlingen er bare lovlig dersom og i den grad minst ett av følgende vilkår er oppfylt:<ol type=\"a\"><li>den registrerte har samtykket til behandling av sine personopplysninger for ett eller flere spesifikke formål,</li><li>behandlingen er nødvendig for å oppfylle en avtale som den registrerte er part i, eller for å gjennomføre tiltak på den registrertes anmodning før en avtaleinngåelse,</li><li>behandlingen er nødvendig for å oppfylle en rettslig forpliktelse som påhviler den behandlingsansvarlige,</li><li>behandlingen er nødvendig for å verne den registrertes eller en annen fysisk persons vitale interesser,</li><li>behandlingen er nødvendig for å utføre en oppgave i allmennhetens interesse eller utøve offentlig myndighet som den behandlingsansvarlige er pålagt,</li><li>behandlingen er nødvendig for formål knyttet til de berettigede interessene som forfølges av den behandlingsansvarlige eller en tredjepart, med mindre den registrertes interesser eller grunnleggende rettigheter og friheter går foran og krever vern av personopplysninger, særlig dersom den registrerte er et barn.</li></ol>Vilkårene er alternative: det er nok at ett av dem er oppfylt. Etter art. 5 skal formålet være uttrykkelig og berettiget, og det skal ikke samles mer enn det som er nødvendig."],
+ ["Samtykke og rettigheter","Samtykke er en frivillig, spesifikk, informert og utvetydig viljeserklæring. Den behandlingsansvarlige må kunne dokumentere det (art. 7). Samtykket kan trekkes tilbake når som helst (art. 7 nr. 3), og da kan sletting kreves (art. 17 nr. 1 bokstav b). En nettbutikk kan lagre opplysninger som trengs for levering og reklamasjon (bokstav b). Bruk til markedsføring krever samtykke. En offentlig skole kan behandle opplysninger som er nødvendige for å styre og administrere skolen uten samtykke (bokstav e). Den registrerte har rett til innsyn (art. 15), retting (art. 16) og sletting (art. 17)."]],
+ kort:["Alt som kan knyttes til en person er personopplysning, og alt du gjør med det er behandling (art. 4).","Behandlingen trenger minst ett grunnlag i art. 6 nr. 1 a–f. Bare bokstav a krever samtykke.","Samtykke må være frivillig, spesifikt, informert og utvetydig, og kan trekkes tilbake (art. 7 nr. 3).","Eksempel til å bruke: skolen kan behandle elevenes navn og adresse for å styre skolen (bokstav e), men ikke bruke dem til noe nytt uten eget grunnlag."],
+ qs:[
+ {q:"Hva regnes som personopplysning etter personvernforordningen?",o:["Bare navn og personnummer","Enhver opplysning om en identifisert eller identifiserbar fysisk person","Bare opplysninger som er underlagt taushetsplikt","Bare særlig sensitive opplysninger som helse og religion"],ok:1,e:"Art. 4 nr. 1 er bred: også e-post, bilder og telefonsignaler kan være personopplysninger. Taushetsplikt etter forvaltningsloven § 13 er smalere."},
+ {q:"Ola deler et bilde i en lukket gruppe med fem nære venner. Hva er mest riktig?",o:["Forordningen gjelder alltid ved all bildedeling","Forordningen gjelder trolig ikke, fordi det er en rent personlig eller familiemessig aktivitet","Forordningen gjelder bare for bedrifter","Forordningen gjelder ikke når bildet er tatt med mobil"],ok:1,e:"Personopplysningsloven § 2 (2) bokstav a gjør unntak for rent personlige aktiviteter. Deling med hundrevis av venner og venners venner ville vært behandling som loven rammer."},
+ {q:"En offentlig skole registrerer elevenes navn, adresse og telefonnummer for å kunne styre skolen. Hvilket grunnlag brukes?",o:["Samtykke etter bokstav a","Avtale etter bokstav b","Oppgave i allmennhetens interesse etter bokstav e","Vitale interesser etter bokstav d"],ok:2,e:"Skolen trenger opplysningene for å styre og administrere, så grunnlaget er art. 6 nr. 1 bokstav e. Samtykke trengs ikke."},
+ {q:"Hva stemmer om samtykke?",o:["Det kan ikke trekkes tilbake etter at det er gitt","Det kan trekkes tilbake når som helst, og da kan sletting kreves","Det er gyldig selv om det er tvunget, så lenge det er skriftlig","Det gjelder alle formål på en gang"],ok:1,e:"Art. 7 nr. 3: samtykket kan trekkes tilbake. Behandling som bygger på samtykke kan da kreves slettet (art. 17 nr. 1 bokstav b). Samtykket må også være frivillig og spesifikt."}]},
+
+{id:1,name:"Kamera og sporing",pages:"s. 284–287 og 304–307",
+ intro:"Kamera i garderoben, fingeravtrykk og sporing av telefoner. Her er det interesseavveining som gjelder.",
+ docs:[
+ ["Kameraovervåking","Personopplysningsloven og forordningen har ikke egne regler om kameraovervåking. Opptak er behandling av personopplysninger og krever grunnlag i minst ett av vilkårene i art. 6 nr. 1 a–f. Overvåking utendørs, for eksempel av en skolegård, kan ofte begrunnes etter bokstav f (interesseavveining mellom formålene som taler for overvåking og personvernet)."],
+ ["Arbeidsmiljøloven § 9-1 (1)","Arbeidsgiver kan bare iverksette kontrolltiltak overfor arbeidstaker når tiltaket har saklig grunn i virksomhetens forhold og det ikke innebærer en uforholdsmessig belastning for arbeidstakeren.<br><span class=\"small\">Elever er ikke arbeidstakere. Arbeidsmiljøloven kapittel 9 gjelder derfor ikke for dem. Overvåking av elever vurderes etter art. 6 nr. 1. Overvåking av undervisning i klasserom er som hovedregel ikke lovlig. Korridorer og andre fellesområder kan lettere være forsvarlige.</span>"],
+ ["Særlige kategorier (art. 9 nr. 1)","Det er som hovedregel forbudt å behandle opplysninger om rasemessig og etnisk opprinnelse, politisk oppfatning, religiøs og filosofisk overbevisning, genetiske og biometriske opplysninger, helse og seksuelle forhold eller seksuell orientering. Biometri omfatter fingeravtrykk, irismønster og ansiktsform. Unntak står i art. 9 nr. 2, blant annet samtykke."],
+ ["Sporing av bevegelser","Når wifi er aktivert, sender telefonen et unikt signal til wifi-soner. Eieren av nettverket kan se hvor telefonen har vært, hvor lenge og i hvilken retning. Bluetooth gir mer nøyaktig informasjon på et avgrenset område. Kobles dette til e-post eller telefonnummer, kan bevegelsene spores til deg personlig. Det er behandling av personopplysninger som krever lovlig grunnlag, og stedene du oppsøker kan fortelle om helse, tro og politiske synspunkter."],
+ ["Samtykke til sporing og cookies","Du samtykker i en viss grad ved å ha GPS, wifi eller bluetooth aktivert, men samtykket rekker ikke lenger enn formålet: å gi deg tilgang til tjenester. Behandling utover formålet krever særskilt grunnlag. Informasjonskapsler (cookies) krever uttrykkelig samtykke etter art. 6 nr. 1 bokstav a. Politiet kan behandle slike opplysninger etter bokstav e i etterforskning."],
+ ["Storevik-oppgaven (s. 306)","Rektor mistenker at sykefraværet ikke er reelt og pålegger alle elever å oppgi e-post og mobilnummer for å spore telefonene. Kari ble utvist i tre dager på grunn av udokumentert fravær."]],
+ kort:["Kamera og lagring av opptak er behandling. Det finnes ingen egne kamerareger: vurder art. 6 nr. 1, ofte bokstav f.","Ansatte: arbeidsmiljøloven kap. 9. Elever er ikke arbeidstakere, så der gjelder art. 6.","Fingeravtrykk og ansiktsform er biometri: forbudt som hovedregel (art. 9).","Sporing av en telefon koblet til en person er behandling. Samtykke til GPS rekker bare til tjenesten, og et påbud er ikke frivillig."],
+ qs:[
+ {q:"Skolen vil sette opp kamera ved hovedinngangen utendørs. Hvilket grunnlag er mest aktuelt?",o:["Arbeidsmiljøloven § 9-1","Interesseavveining etter art. 6 nr. 1 bokstav f","Vitale interesser etter art. 6 nr. 1 bokstav d","Ingen grunnlag trengs utendørs"],ok:1,e:"Utendørs overvåking begrunnes ofte etter bokstav f: formålene veies mot personvernet. Arbeidsmiljøloven gjelder arbeidstakere."},
+ {q:"Kan skolen overvåke elever etter arbeidsmiljøloven kapittel 9?",o:["Ja, skolen er en arbeidsplass","Nei, elever er ikke arbeidstakere. Overvåking av elever vurderes etter art. 6 nr. 1","Ja, hvis rektor bestemmer det","Nei, kamera er alltid forbudt"],ok:1,e:"Arbeidsmiljøloven kap. 9 gjelder arbeidstakere. For elever er det forordningen som gjelder, og kamera i klasserommet er som hovedregel ikke lovlig."},
+ {q:"Rektor vil registrere alle elevenes fingeravtrykk for å løse tyverier. Hva er riktig?",o:["Fingeravtrykk er vanlige personopplysninger, så art. 6 er nok","Fingeravtrykk er biometri i en særlig kategori. Behandling er forbudt som hovedregel etter art. 9","Det er lovlig så lenge rektor eier systemet","Det er lovlig hvis elevene får varsel"],ok:1,e:"Art. 9 nr. 1 forbyr som hovedregel behandling av biometriske opplysninger. Unntak i art. 9 nr. 2, for eksempel samtykke, er ikke oppfylt når elevene trues med utvisning."},
+ {q:"Kari har wifi og GPS på for å bruke kartappen. Dekker det skolens bruk av dataene til å kontrollere fravær?",o:["Ja, aktivert GPS er samtykke til alle formål","Ja, men bare på fredager","Nei, samtykket rekker ikke lenger enn formålet, å gi tilgang til tjenesten","Nei, fordi bare politiet kan hente slike data"],ok:2,e:"Samtykke til en tjeneste dekker ikke bruk til fraværskontroll. Behandling utover formålet krever eget grunnlag, og et påbud fra rektor er ikke frivillig."}]},
+
+{id:2,name:"Bilder",pages:"s. 292–303",
+ intro:"Når kan et bilde av noen deles uten samtykke, og når blir deling straffbar?",
+ docs:[
+ ["Åndsverkloven § 104. Retten til eget bilde (utdrag)","Fotografi som avbilder en person, kan ikke gjengis eller vises offentlig uten samtykke av den avbildede, unntatt når<ol type=\"a\"><li>avbildningen har aktuell og allmenn interesse</li><li>avbildningen av personen er mindre viktig enn hovedinnholdet i bildet</li><li>bildet gjengir forsamlinger, folketog i friluft eller forhold eller hendelser som har allmenn interesse</li></ol>Brudd er straffbart, jf. åndsverkloven § 79 (skyldkrav: forsett). Regelen gjelder ikke analogt for malerier og tegninger. Kameraopptak er mange bilder og omfattes."],
+ ["Portrett og situasjon","<b>Portrettbilder</b> har en eller noen få personer som hovedmotiv. Der gjelder hovedregelen om samtykke sterkest. <b>Situasjonsbilder</b> skal informere om en situasjon der de avbildede er deltakere, for eksempel tilskuere på en fotballkamp eller deltakere i et demonstrasjonstog. Der er personvernbehovet mindre og ytringsfriheten veier tyngre. Det snur hvis personene er i en belastende eller krenkende situasjon."],
+ ["Samtykke i praksis","Samtykke kan være stilltiende, for eksempel når du stiller opp på en selfie med venner. For kompromitterende situasjoner kreves tydelig samtykke. Er bildet tatt av en fremmed fotograf, skjerpes kravet. Under 18 år bestemmer foreldrene etter barnelova § 30, men barn og ungdom har stadig større rett til å bestemme selv, se §§ 31–33."],
+ ["Straffeloven § 267 a. Deling av krenkende bilder mv.","Med bot eller fengsel inntil 1 år straffes den som uberettiget gjør tilgjengelig for en annen bilde, film eller lydopptak av krenkende eller åpenbart privat karakter, for eksempel av noens seksualliv eller intime kroppsdeler, noen som utsettes for vold eller andre ydmykelser, eller noen som befinner seg i en svært sårbar eller utsatt situasjon. Grovt uaktsom overtredelse straffes med bot eller fengsel inntil 6 måneder. Grov deling kan straffes etter § 267 b med fengsel inntil 2 år. Skyldkrav: forsett. Kravet om krenkelse vurderes objektivt."],
+ ["Dommer fra boka","<b>Nakenbildedommen (LG-2017-45520):</b> En mann la ut intime bilder av tidligere kjæreste på flere nettsteder. 90 dager ubetinget fengsel og kr 50 000 i oppreisning etter skadeserstatningsloven § 3-6. Poeng: samtykke var ikke tema.<br><b>Pornodommen (TIOF-2021-108126):</b> En mann publiserte filmer og nedsettende omtale av en tidligere kjæreste. 90 dager og kr 50 000. Poeng: straffeloven § 266 hensynsløs atferd.<br><b>Barnebildedommen (HR-2019-2038A):</b> En mor publiserte bilder og videoer av dattera i en konflikt med barnevernet. Brudd på straffeloven § 267. Poeng: verken mor eller barn kunne samtykke."]],
+ kort:["Et bilde av en person kan ikke gjengis eller vises offentlig uten samtykke (åndsverkloven § 104), med unntak a–c.","Portrett: samtykke er hovedregel. Situasjonsbilde (demonstrasjon, tribune): ofte lovlig, men ikke hvis noen er i en krenkende situasjon.","Deling av krenkende eller åpenbart private bilder er straffbart etter straffeloven § 267 a (inntil 1 år, grov § 267 b inntil 2 år).","Eksempel: Nakenbildedommen, 90 dager fengsel og kr 50 000."],
+ qs:[
+ {q:"Et bilde fra et 8. mars-tog viser en kvinne med et skilt blant mange andre. Avisen vil publisere. Hva er riktig?",o:["Den avbildede må alltid samtykke","Det kan publiseres uten samtykke, blant annet etter åndsverkloven § 104 bokstav c","Det er forbudt etter straffeloven § 267 a","Det krever samtykke fra alle i toget"],ok:1,e:"Bokstav c: bildet gjengir folketog i friluft eller hendelser med allmenn interesse. Det er et situasjonsbilde."},
+ {q:"En journalist tar et portrett av en tilfeldig, ukjent person og vil publisere det. Hva gjelder?",o:["Ingen samtykke trengs, fordi det er offentlig sted","Hovedregelen er at samtykke trengs, og kravet er skjerpet når fotografen er fremmed","Samtykke trengs ikke for portretter, bare for situasjonsbilder","Det er lovlig så lenge bildet er fint"],ok:1,e:"Portretter har sterkest vern, og en fremmed fotograf må ha klart og tydelig samtykke."},
+ {q:"Ola legger ut et intimt bilde av eks-kjæresten uten samtykke. Hvilke regler er hovedsakelig brutt?",o:["Bare personopplysningsloven","Straffeloven § 267 a og åndsverkloven § 104","Bare forvaltningsloven","Ingen, fordi bildet ble tatt med samtykke"],ok:1,e:"Deling av intime bilder er det § 267 a rammer. Offentliggjøring uten samtykke rammes også av åndsverkloven § 104."},
+ {q:"En elev legger ut et malt portrett av en politiker. Kan politikeren kreve samtykke etter åndsverkloven § 104?",o:["Ja, § 104 gjelder analogt for alle avbildninger","Nei, bestemmelsen gjelder fotografi og brukes ikke analogt for malerier og tegninger","Ja, men bare for kjente personer","Ja, hvis det er stilt ut"],ok:1,e:"Listhaug-maleriet i boka (s. 300): fotografibestemmelsen brukes ikke analogt, ellers ville karikaturtegnere fått store hindringer."}]},
+
+{id:3,name:"Ytringer",pages:"s. 290–292",
+ intro:"Hvor går grensen mellom ytringsfrihet, straff og erstatning?",
+ docs:[
+ ["Utgangspunktet","Ytringsfrihet er beskyttet av Grunnloven § 100 og EMK artikkel 10. Innskrenkninger vurderes i forhold til ytringsfrihetens begrunnelse: sannhetssøken, demokrati og individets frie meningsdannelse."],
+ ["Hatefulle ytringer (straffeloven § 185)","Diskriminerende eller hatefulle ytringer er straffbare. Det er å true eller forhåne noen, eller fremme hat, forfølgelse eller ringeakt overfor noen på grunn av hudfarge, etnisitet, religion eller livssyn, seksuell orientering mv. Ytringen må være satt fram offentlig og overfor noen, altså en enkeltperson eller en befolkningsgruppe. Ytringer om et tema, for eksempel religionskritikk, er tillatt."],
+ ["Muslimhetsdommen (HR-2020-185-A)","En mann skrev tre ytringer i en lukket Facebook-gruppe med ca. 15 000 medlemmer. Ytring 1 var rettet mot muslimene i Norge og var straffbar. Ytring 2 var rettet mot islam som ideologi og var innenfor ytringsfriheten. Ytring 3 var en ulovlig ytring egnet til å forhåne og fremme ringeakt mot muslimer. Resultat: bot på kr 12 000."],
+ ["Ærekrenkelser og erstatning","Ærekrenkelser er ikke lenger straffbare som sådan. Erstatning kan kreves etter skadeserstatningsloven § 3-6 a: den som uaktsomt har satt frem en ytring som er egnet til å krenke en annens ærefølelse eller omdømme, skal yte erstatning for den lidte skade. En ytring medfører ikke ansvar hvis den er berettiget etter en avveining av hensynene som begrunner ytringsfrihet. Vanlige ukvemsord og negative karakteristikker er som hovedregel ikke rettsstridige."],
+ ["Krenkende ytringer og bilder","Krenkende og plagsomme ytringer kan også være brudd på straffeloven § 266 (hensynsløs atferd) eller § 267 (krenkelse av privatlivets fred). Eksempler: HR-2017-1245-A, der en 16 år gammel gutt sendte et seksuelt krenkende bilde av en jente videre, og en tingrettsdom (TINTR-202038561) der en elev ble idømt bot for å filme en lærer og legge opptaket ut i sosiale medier."]],
+ kort:["Ytringsfrihet er utgangspunktet (Grunnloven § 100, EMK art. 10).","Hatefulle ytringer mot en gruppe på grunn av hudfarge, religion, seksuell orientering mv. er straffbare etter straffeloven § 185. Kritikk av et tema eller en ideologi er tillatt.","Ærekrenkelser er ikke straffbare lenger. Erstatning etter skadeserstatningsloven § 3-6 a, med avveining mot ytringsfriheten.","Eksempel: Muslimhetsdommen, tre ytringer, bot kr 12 000."],
+ qs:[
+ {q:"Ytring: «Jeg mener islam som ideologi er skadelig.» Hva er mest riktig?",o:["Alltid straffbar etter § 185","Normalt innenfor ytringsfriheten, fordi den er rettet mot et tema og ikke mot en befolkningsgruppe","Alltid straffbar hvis den publiseres på Facebook","Bare lovlig hvis den er sann"],ok:1,e:"Muslimhetsdommen, ytring 2: kritikk av en ideologi er beskyttet. Grensen går ved ytringer rettet mot en gruppe mennesker."},
+ {q:"Ytring: «Fyll opp disse sotrøra i containere og slepp dem på det dypeste havet», om muslimer i Norge. Hva er mest riktig?",o:["Lovlig meningsytring","Straffbar etter straffeloven § 185, fordi den er rettet mot en befolkningsgruppe","Bare erstatningsansvar, aldri straff","Lovlig fordi gruppen er lukket"],ok:1,e:"Ytring 1 i dommen: offentlig og rettet mot muslimene i Norge. Facebook-gruppen med 15 000 medlemmer var ikke noe privat rom."},
+ {q:"Hva er riktig om ærekrenkende ytringer i dag?",o:["De er straffbare etter straffeloven § 246","Ærekrenkelser er ikke straffbare som sådan, men kan gi erstatning etter skadeserstatningsloven § 3-6 a","De er alltid lovlige","De gir bare rett til beklagelse"],ok:1,e:"Straffebudene om ærekrenkelse ble fjernet. Erstatning krever en ytring egnet til å krenke ære eller omdømme, og avveining mot ytringsfriheten."}]}
+];
+
+var FELLES={
+ story:"Storevik videregående har fått en klage. Rektor krevde mobilnummer og e-post for å spore telefonene til elevene. Samtidig har det skjedd flere ting rundt skolen. Dere trenger kunnskapen fra alle fire temaene. <b>Dere bestemmer hvem som forklarer hva</b>, men hele gruppa må være enig før dere sjekker.",
+ qs:[
+ {t:0,letter:"T",q:"Skolen samlet inn e-post og mobilnummer «for å spore frafall». Hva er mest riktig?",o:["Elevene oppga det selv, så samtykke er gitt","Administrative opplysninger kan behandles uten samtykke etter art. 6 nr. 1 bokstav e, men bruk til sporing er et nytt formål som trenger eget grunnlag","Ingen regler gjelder, fordi skolen er offentlig","Lovlig, fordi rektor har bestemt det"],ok:1,e:"Skolen trenger opplysningene for å administrere (bokstav e). Å bruke dem til noe nytt er et annet formål og krever eget grunnlag, og samtykke er ikke frivillig når alle pålegges å oppgi dem."},
+ {t:1,letter:"R",q:"Rektor kobler nummeret til telefonenes wifi-signaler og følger Karis bevegelser en helg. Hva er riktig?",o:["Ufarlig måling uten personvernregler","Behandling av personopplysninger. Karis samtykke til wifi og GPS rekker ikke til fraværskontroll","Lovlig fordi Kari har wifi på","Bare politiet kan gjøre dette"],ok:1,e:"Når signalet kobles til en identifiserbar elev, er det personopplysninger. Samtykke til en tjeneste rekker ikke lenger enn formålet."},
+ {t:2,letter:"T",q:"En elev filmer en lærer som diskuterer sporingen i klasserommet og legger opptaket ut i en åpen story. Hvilken regel er viktigst å vurdere først?",o:["Arbeidsmiljøloven § 9-1","Åndsverkloven § 104: kameraopptak omfattes, og ingen unntak passer klart, så samtykke trengs","Straffeloven § 185","Ingen regler, fordi det skjedde på skolen"],ok:1,e:"Åndsverkloven § 104 gjelder også kameraopptak. Læreren er i en privat sammenheng som ikke har allmenn interesse. Se også tingrettsdommen om videoopptak under kjølen."},
+ {t:3,letter:"E",q:"I en Facebook-gruppe for foreldre skriver en forelder at rektoren er «inkompetent». Hva er mest riktig?",o:["Straffbart som ærekrenkelse","Negative karakteristikker er som hovedregel ikke rettsstridige. Erstatning etter § 3-6 a krever en ytring egnet til å krenke og avveining mot ytringsfriheten","Alltid ulovlig fordi rektor er en offentlig person","Bare lovlig hvis ytringen er sann"],ok:1,e:"Vanlige ukvemsord og negative karakteristikker er som hovedregel ikke rettsstridige, og ærekrenkelse er ikke straffbart lenger."}],
+ concl:{q:"Skriv gruppens konklusjon til Datatilsynet: Var rektors sporing lovlig? Bruk minst to regler fra to ulike temaer (for eksempel art. 6, samtykke, formål, biometri).",min:80}};
+
+var FINAL=[
+ {t:0,q:"Hvor mange av vilkårene i art. 6 nr. 1 må være oppfylt for at behandlingen er lovlig?",o:["Alle seks","Minst ett","Minst tre","Bare samtykke teller"],ok:1,e:"Vilkårene er alternative: ett holder."},
+ {t:0,q:"En butikk lagrer kundeopplysninger en kort tid etter levering for å behandle reklamasjoner. Grunnlag?",o:["Samtykke etter bokstav a","Nødvendig for å oppfylle avtale, bokstav b, i den grad det er nødvendig for reklamasjoner","Vitale interesser, bokstav d","Ingen grunnlag trengs"],ok:1,e:"Lagring etter salget er lovlig i den grad det er nødvendig for reklamasjoner og returer. Til markedsføring trengs samtykke."},
+ {t:1,q:"Kan skolen overvåke elever i klasserom etter arbeidsmiljøloven kapittel 9?",o:["Ja, skolen er en arbeidsplass","Nei, elever er ikke arbeidstakere. Det vurderes etter art. 6 nr. 1, og overvåking av undervisning er som hovedregel ikke lovlig","Ja, hvis rektor bestemmer det","Nei, kamera er alltid forbudt"],ok:1,e:"Arbeidsmiljøloven gjelder arbeidstakere. For elever gjelder forordningen."},
+ {t:1,q:"Hva kreves for å bruke informasjonskapsler (cookies)?",o:["Ingenting","Uttrykkelig samtykke etter art. 6 nr. 1 bokstav a","Bare at siden er norsk","Tillatelse fra politiet"],ok:1,e:"Cookies kan samle personopplysninger og krever uttrykkelig samtykke."},
+ {t:2,q:"Et bilde fra en fotballtribune viser mange tilskuere. Kan det publiseres i en avis uten samtykke fra alle?",o:["Nei, aldri","Ja, normalt, som situasjonsbilde etter åndsverkloven § 104 bokstav c, med mindre noen er i en krenkende situasjon","Bare hvis alle er voksne","Bare hvis bildet er svart-hvitt"],ok:1,e:"Tilskuere på idrettsstevner er et typisk eksempel på bokstav c."},
+ {t:2,q:"Hva er strafferammen i straffeloven § 267 a for forsettlig deling av krenkende bilder?",o:["Bot eller fengsel inntil 6 måneder","Bot eller fengsel inntil 1 år","Fengsel inntil 6 år","Bare bot"],ok:1,e:"Grovt uaktsom overtredelse: inntil 6 måneder. Grov deling etter § 267 b: inntil 2 år."},
+ {t:3,q:"Hvilken regel gir erstatning for en ytring som er egnet til å krenke en annens ærefølelse eller omdømme?",o:["Skadeserstatningsloven § 3-6 a","Straffeloven § 185","Åndsverkloven § 104","Personopplysningsloven § 2"],ok:0,e:"Ærekrenkelser er ikke straffbare, men gir erstatning etter § 3-6 a."},
+ {t:3,q:"Hva avgjør om en ytring om islam er straffbar etter § 185?",o:["Om den er sann","Om den er rettet mot en gruppe mennesker (for eksempel muslimer) eller bare mot en ideologi eller et tema","Om den står på Facebook","Om den er skrevet i affekt"],ok:1,e:"Kritikk av en ideologi er tillatt. Ytringer som hater eller forhåner en gruppe på grunn av religion er straffbare."}];
+var CASE="Ida (17) filmer en medelev som snubler og faller i skolegården. Hun legger videoen ut i en åpen Snapchat-story med en latterliggjørende tekst. Videoen blir delt videre av hundrevis. Drøft de rettslige problemene. Bruk minst tre regler du har arbeidet med (for eksempel åndsverkloven § 104, straffeloven §§ 266, 267 og 267 a, skadeserstatningsloven § 3-6 a, personvernforordningen).";
+
+/* ---------- Blanding av svaralternativer (fast frø) ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffleQ(q,seed){var r=rng(seed),idx=q.o.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}q.ok=idx.indexOf(q.ok);q.o=idx.map(function(k){return q.o[k]})}
+T.forEach(function(t,i){t.qs.forEach(function(q,qi){shuffleQ(q,101+i*17+qi*5)})});
+FELLES.qs.forEach(function(q,qi){shuffleQ(q,401+qi*7)});
+FINAL.forEach(function(q,qi){shuffleQ(q,977+qi*13)});
+
+/* ---------- Tilstand ---------- */
+var S=load();
+function load(){var d={mode:"",group:"",size:4,role:0,ok:{},sel:{},att:{},note:{},peer:{},fel:"",fcode:false,fdone:0};try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);for(var k in p)d[k]=p[k]}}catch(e){}return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var app=document.getElementById("app"),who=document.getElementById("who"),view={n:"start"},timer=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function go(n,x){clearInterval(timer);view={n:n,x:x};render();window.scrollTo(0,0)}
+function myTopics(){if(S.mode==="home")return[0,1,2,3];if(S.size==3)return S.role===3?[2,3]:[S.role-1];return[S.role-1]}
+function topicDone(t){return T[t].qs.every(function(q,qi){return S.ok["t"+t+"_"+qi]})&&(S.note[t]||"").trim().length>=30}
+function copyTxt(txt,out){try{navigator.clipboard.writeText(txt).then(function(){out.textContent="Kopiert."},function(){out.textContent="Marker teksten og kopier selv."})}catch(e){out.textContent="Marker teksten og kopier selv."}}
+
+/* ---------- Spørsmålsblokk ---------- */
+function qBlock(key,q,n){
+ var h='<div class="q" data-k="'+key+'"><p>'+n+'. '+q.q+'</p>';
+ q.o.forEach(function(o,oi){var sel=S.sel[key]===oi;h+='<label class="opt'+(sel?" sel":"")+'"><input type="radio" name="'+key+'" value="'+oi+'"'+(sel?" checked":"")+'><span>'+o+'</span></label>'});
+ h+='<div class="row"><button class="btn sm" data-chk="'+key+'">Sjekk svaret</button></div><div class="fb" id="fb_'+key+'"></div></div>';return h}
+function bindQ(list,after){
+ // list: [{key,q}]
+ var map={};list.forEach(function(x){map[x.key]=x.q});
+ document.querySelectorAll(".q input[type=radio]").forEach(function(i){i.onchange=function(){var box=i.closest(".q");S.sel[box.dataset.k]=+i.value;save();box.querySelectorAll(".opt").forEach(function(o){o.classList.remove("sel","ok","bad")});i.closest(".opt").classList.add("sel");document.getElementById("fb_"+box.dataset.k).textContent=""}});
+ document.querySelectorAll("[data-chk]").forEach(function(b){b.onclick=function(){
+  var k=b.dataset.chk,q=map[k],sel=S.sel[k],fb=document.getElementById("fb_"+k),box=b.closest(".q"),opts=box.querySelectorAll(".opt");
+  if(sel===undefined){fb.className="fb bad";fb.textContent="Velg et svar først.";return}
+  S.att[k]=(S.att[k]||0)+1;opts.forEach(function(o){o.classList.remove("ok","bad")});
+  if(sel===q.ok){S.ok[k]=1;opts[sel].classList.add("ok");fb.className="fb ok";fb.innerHTML="<b>Riktig.</b> "+q.e}
+  else{opts[sel].classList.add("bad");fb.className="fb bad";fb.innerHTML="<b>Ikke helt.</b> Les dokumentene igjen og prøv på nytt."}
+  save();if(after)after()}});
+ // vis tidligere riktige svar
+ list.forEach(function(x){if(S.ok[x.key]){var box=document.querySelector('.q[data-k="'+x.key+'"]');if(!box)return;var opts=box.querySelectorAll(".opt");if(opts[x.q.ok])opts[x.q.ok].classList.add("ok");var fb=document.getElementById("fb_"+x.key);fb.className="fb ok";fb.innerHTML="<b>Riktig.</b> "+x.q.e}})}
+
+/* ---------- Skjermer ---------- */
+function renderStart(){
+ who.textContent=S.group?("GRUPPE: "+S.group.toUpperCase()):"";
+ var cont=S.mode?'<div class="row"><button class="btn alt" id="cont">Fortsett der jeg slapp</button></div>':"";
+ app.innerHTML='<div class="card"><span class="tag">OPPDRAG</span><h2>Dere er Datatilsynets saksbehandlere</h2><div class="story"><p>Storevik videregående skole er anmeldt for flere personvernbrudd. Dere skal lære reglene, forklare dem for hverandre og bruke dem til å avgjøre saken. Slik går økten: hver av dere blir ekspert på ett tema, dere underviser hverandre, gruppa løser en felles case, og til slutt tar dere en kort sluttkontroll hver for dere.</p></div>'+
+ '<h3>Hvordan vil du jobbe nå?</h3><div class="grid"><div class="step"><b>I timen: gruppe</b><p class="small">Grupper på tre eller fire. Hver elev bruker sin egen mobil eller PC.</p><button class="btn" id="mg">Start med gruppe</button></div><div class="step"><b>Øve alene</b><p class="small">Alle fire temaene, uten gruppe. Bra hvis du ikke rakk alt i timen.</p><button class="btn alt" id="mh">Start alene</button></div></div>'+cont+'</div>';
+ document.getElementById("mg").onclick=function(){go("setup")};
+ document.getElementById("mh").onclick=function(){S.mode="home";save();go("hub")};
+ var c=document.getElementById("cont");if(c)c.onclick=function(){go("hub")}}
+
+function renderSetup(){
+ app.innerHTML='<div class="card"><button class="crumb" id="b">Tilbake</button><h2>Sett opp gruppa</h2>'+
+ '<label for="g"><b>Gruppenavn</b></label><input type="text" id="g" maxlength="30" value="'+esc(S.group)+'" placeholder="F.eks. Gruppe 3">'+
+ '<h3>Hvor mange er dere?</h3><div class="row"><label class="opt"><input type="radio" name="sz" value="4"'+(S.size!=3?" checked":"")+'><span>Fire</span></label><label class="opt"><input type="radio" name="sz" value="3"'+(S.size==3?" checked":"")+'><span>Tre</span></label></div>'+
+ '<h3>Hvilken rolle tar du?</h3><p class="small">Dere velger én hver. Snakk sammen så ingen tar samme rolle.</p><div id="roles"></div>'+
+ '<div class="row"><button class="btn" id="ok">Start</button></div></div>';
+ function roles(){
+  var four=document.querySelector('input[name="sz"]:checked').value==="4",r=four?[[1,"Hjemmel"],[2,"Kamera og sporing"],[3,"Bilder"],[4,"Ytringer"]]:[[1,"Hjemmel"],[2,"Kamera og sporing"],[3,"Bilder og Ytringer (to temaer)"]];
+  var h="";r.forEach(function(x){h+='<label class="opt"><input type="radio" name="rl" value="'+x[0]+'"'+(S.role===x[0]?" checked":"")+'><span><b>Rolle '+x[0]+':</b> '+x[1]+'</span></label>'});
+  document.getElementById("roles").innerHTML=h}
+ roles();document.querySelectorAll('input[name="sz"]').forEach(function(i){i.onchange=roles});
+ document.getElementById("b").onclick=function(){go("start")};
+ document.getElementById("ok").onclick=function(){var g=document.getElementById("g").value.trim(),r=document.querySelector('input[name="rl"]:checked');if(!g){document.getElementById("g").focus();return}if(!r){return}S.group=g;S.size=+document.querySelector('input[name="sz"]:checked').value;S.role=+r.value;S.mode="group";save();go("hub")}}
+
+function renderHub(){
+ who.textContent=S.group?("GRUPPE: "+S.group.toUpperCase()+" · ROLLE "+S.role):(S.mode==="home"?"ØVER ALENE":"");
+ var mine=myTopics(),h='<div class="card"><h2>'+(S.mode==="home"?"Øv alene":"Din oppgave nå")+'</h2>';
+ if(S.mode==="home"){
+  h+='<p>Ta temaene i den rekkefølgen du vil. Du får forklaring på hvert svar. Til slutt kan du ta sluttkontrollen. Alt lagres i nettleseren din.</p><div class="grid">';
+  T.forEach(function(t,i){var d=topicDone(i);h+='<div class="step'+(d?" done":"")+'"><b>'+(i+1)+'. '+t.name+(d?" ✓":"")+'</b><p class="small">Pensum '+t.pages+'</p><button class="btn sm" data-t="'+i+'">'+(d?"Les igjen":"Start")+'</button></div>'});
+  h+='</div><div class="row"><button class="btn" id="fin">Sluttkontroll</button><button class="btn alt" id="fel">Felles case (kan også tas alene)</button></div></div>'}
+ else{
+  var phases=[["1. Eksperttid","15 min","Les ditt tema, svar på spørsmålene og lag ditt ekspertkort.",mine.every(topicDone),function(){return'<div class="row">'+mine.map(function(t){return'<button class="btn sm" data-t="'+t+'">'+(topicDone(t)?"Tema: "+T[t].name+" ✓":"Åpne: "+T[t].name)+'</button>'}).join("")+'</div>'}],
+   ["2. Undervis","20 min","Forklar temaet for de andre (4 min hver). Noter fra de andre.",false,function(){return'<div class="row"><button class="btn sm" id="teach">Åpne undervisning</button></div>'}],
+   ["3. Felles lås","20 min","Hele gruppa løser Storevik-casen sammen. Én enhet holder.",!!S.fcode,function(){return'<div class="row"><button class="btn sm" id="fel">Åpne felles lås</button></div>'}],
+   ["4. Sluttkontroll","25 min","Alene, uten bok. Åtte spørsmål og en kort case.",false,function(){return'<div class="row"><button class="btn sm" id="fin">Åpne sluttkontroll</button></div>'}]];
+  h+='<p>Følg tidsplanen læreren viser. Du ser hva som er neste steg her.</p><div class="grid">';
+  phases.forEach(function(p){h+='<div class="step'+(p[3]?" done":"")+'"><b>'+p[0]+(p[3]?" ✓":"")+'</b><span class="small">'+p[1]+'</span><p class="small">'+p[2]+'</p>'+p[4]()+'</div>'});
+  h+='</div><p class="small">Rekker dere ikke alt i timen, kan dere åpne denne siden senere og velge «Øve alene» fra forsiden.</p></div>'}
+ app.innerHTML=h;
+ document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){go("topic",+b.dataset.t)}});
+ var a=document.getElementById("teach");if(a)a.onclick=function(){go("teach")};
+ var f=document.getElementById("fel");if(f)f.onclick=function(){go("felles")};
+ var z=document.getElementById("fin");if(z)z.onclick=function(){go("final")}}
+
+function renderTopic(i){
+ var t=T[i],h='<div class="card"><button class="crumb" id="b">Tilbake</button><span class="tag">TEMA '+(i+1)+' AV 4 · '+esc(t.pages)+'</span><h2>'+esc(t.name)+'</h2><p>'+t.intro+'</p><h3>Les</h3>';
+ t.docs.forEach(function(d){h+='<div class="law"><b class="h">'+d[0]+'</b>'+d[1]+'</div>'});
+ h+='<h3>Test deg selv</h3>';
+ var list=[];t.qs.forEach(function(q,qi){var k="t"+i+"_"+qi;list.push({key:k,q:q});h+=qBlock(k,q,qi+1)});
+ h+='<h3>Med egne ord</h3><p>Skriv én nøkkelregel fra temaet slik du vil forklare den til de andre (minst 30 tegn).</p><textarea id="note" aria-label="Egen nøkkelregel">'+esc(S.note[i]||"")+'</textarea><div class="small" id="cnt"></div>';
+ h+='<div id="kortbox"></div><div class="row"><button class="btn" id="done">Ferdig med temaet</button></div><div class="msg" id="msg"></div></div>';
+ app.innerHTML=h;
+ function upd(){var n=(S.note[i]||"").trim().length;document.getElementById("cnt").textContent=n+" tegn (minst 30)";
+  var ok=topicDone(i);document.getElementById("kortbox").innerHTML=ok?'<div class="kort"><b>Ditt ekspertkort</b> (bruk det når du underviser)<ul>'+t.kort.map(function(k){return"<li>"+k+"</li>"}).join("")+'</ul></div>':'<p class="small">Ekspertkortet dukker opp når alle spørsmål er riktige og nøkkelregelen er skrevet.</p>'}
+ var ta=document.getElementById("note");ta.oninput=function(){S.note[i]=ta.value;save();upd()};
+ bindQ(list,upd);upd();
+ document.getElementById("b").onclick=function(){go("hub")};
+ document.getElementById("done").onclick=function(){if(topicDone(i)){var rest=myTopics().filter(function(x){return!topicDone(x)});if(S.mode==="home"||rest.length===0)go("hub");else go("topic",rest[0])}else{var m=document.getElementById("msg");m.style.color="var(--bad)";m.textContent="Svar riktig på alle spørsmål og skriv nøkkelregelen først."}}}
+
+function renderTeach(){
+ var mine=myTopics(),others=[0,1,2,3].filter(function(x){return mine.indexOf(x)<0});
+ var h='<div class="card"><button class="crumb" id="b">Tilbake</button><span class="tag">UNDERVISNING</span><h2>Forklar temaet ditt</h2><p>Hver forklarer sitt tema på ca. 4 minutter. Start klokka når det er din tur. Bruk ekspertkortet. Lytt og skriv ned to regler når de andre forklarer.</p>';
+ h+='<div class="timer" id="tm">4:00</div><div class="row"><button class="btn sm" id="st">Start</button><button class="btn sm alt" id="rs">Nullstill</button></div>';
+ mine.forEach(function(t){h+='<div class="kort"><b>Ditt ekspertkort: '+T[t].name+'</b><ul>'+T[t].kort.map(function(k){return"<li>"+k+"</li>"}).join("")+'</ul></div>'});
+ h+='<h3>Notater fra de andre</h3>';
+ others.forEach(function(t){h+='<label for="p'+t+'"><b>'+T[t].name+'</b> – to regler jeg lærte</label><textarea id="p'+t+'">'+esc(S.peer[t]||"")+'</textarea>'});
+ h+='<div class="row"><button class="btn" id="nx">Videre til felles lås</button></div></div>';
+ app.innerHTML=h;
+ var sec=240;function show(){var m=Math.floor(sec/60),s=sec%60;document.getElementById("tm").textContent=m+":"+(s<10?"0":"")+s}
+ document.getElementById("st").onclick=function(){clearInterval(timer);timer=setInterval(function(){if(sec>0){sec--;show()}else clearInterval(timer)},1000)};
+ document.getElementById("rs").onclick=function(){clearInterval(timer);sec=240;show()};
+ others.forEach(function(t){document.getElementById("p"+t).oninput=function(e){S.peer[t]=e.target.value;save()}});
+ document.getElementById("b").onclick=function(){go("hub")};
+ document.getElementById("nx").onclick=function(){go("felles")}}
+
+function fcount(){return FELLES.qs.filter(function(q,qi){return S.ok["f_"+qi]}).length}
+function renderFelles(){
+ var h='<div class="card"><button class="crumb" id="b">Tilbake</button><span class="tag">FELLES LÅS</span><h2>Saken Storevik</h2><div class="story"><p>'+FELLES.story+'</p></div>';
+ var list=[];FELLES.qs.forEach(function(q,qi){var k="f_"+qi;list.push({key:k,q:q});h+='<p class="small">Tema: '+T[q.t].name+'</p>'+qBlock(k,q,qi+1)});
+ h+='<h3>Bokstaver</h3><div class="letters" id="lt"></div><h3>Gruppens konklusjon</h3><p>'+FELLES.concl.q+'</p><textarea id="cl" style="min-height:140px">'+esc(S.fel)+'</textarea><div class="small" id="cc"></div>';
+ h+='<h3>Åpne arkivskapet</h3><p>Når alle fire er riktige, sett bokstavene sammen til ett ord. Hint: Det faget dere har heter Rettslære, og dette ordet er det loven kalles på kortform.</p><input type="text" id="code" maxlength="10" autocomplete="off" aria-label="Ordet"><div class="row"><button class="btn" id="open">Åpne skapet</button></div><div class="msg" id="cm"></div><div id="after"></div></div>';
+ app.innerHTML=h;
+ function upd(){var l="";FELLES.qs.forEach(function(q,qi){l+='<div class="ltr'+(S.ok["f_"+qi]?" got":"")+'">'+(S.ok["f_"+qi]?q.letter:"?")+'</div>'});document.getElementById("lt").innerHTML=l;document.getElementById("cc").textContent=S.fel.trim().length+" tegn (minst "+FELLES.concl.min+")"}
+ bindQ(list,upd);upd();
+ var ta=document.getElementById("cl");ta.oninput=function(){S.fel=ta.value;save();upd()};
+ document.getElementById("b").onclick=function(){go("hub")};
+ function after(){if(!S.fcode)return;document.getElementById("after").innerHTML='<div class="kort"><b>Skapet er åpent.</b> Konklusjon fra Datatilsynet: Storevik hadde ikke lovlig behandlingsgrunnlag for sporingen. Samtykke var ikke frivillig, og formålet var utvidet.</div><h3>Gruppens rapport</h3><pre class="rep">'+esc(report())+'</pre><div class="row"><button class="btn alt" id="cp">Kopier rapporten</button><span class="small" id="cmsg"></span></div>';document.getElementById("cp").onclick=function(){copyTxt(report(),document.getElementById("cmsg"))}}
+ after();
+ document.getElementById("open").onclick=function(){var m=document.getElementById("cm");m.style.color="var(--bad)";
+  if(fcount()<4){m.textContent="Svar riktig på alle fire spørsmålene først.";return}
+  if(S.fel.trim().length<FELLES.concl.min){m.textContent="Skriv gruppens konklusjon først (minst "+FELLES.concl.min+" tegn).";return}
+  if(document.getElementById("code").value.trim().toUpperCase()==="RETT"){S.fcode=true;save();m.style.color="var(--ok)";m.textContent="Skapet åpner seg.";after()}else m.textContent="Skapet åpner seg ikke. Prøv en annen rekkefølge, eller et annet ord."}}
+
+function report(){
+ var l=["GRUPPERAPPORT: SAKEN STOREVIK","Gruppe: "+S.group+" ("+S.size+" elever)","Antall sjekk per felles spørsmål: "+FELLES.qs.map(function(q,i){return S.att["f_"+i]||0}).join(", "),"","Konklusjon:",S.fel,""];
+ return l.join("\n")}
+
+function renderFinal(){
+ var h='<div class="card"><button class="crumb" id="b">Tilbake</button><span class="tag">SLUTTKONTROLL</span><h2>Sluttkontroll</h2><p>Dette gjør du alene, uten boka. Åtte spørsmål og en kort case. Det er for å se hva du sitter igjen med.</p><label for="pname"><b>Navn</b></label><input type="text" id="pname" maxlength="40">';
+ FINAL.forEach(function(q,qi){h+='<div class="q"><p>'+(qi+1)+'. '+q.q+'</p>';q.o.forEach(function(o,oi){h+='<label class="opt"><input type="radio" name="f'+qi+'" value="'+oi+'"><span>'+o+'</span></label>'});h+='</div>'});
+ h+='<h3>Case</h3><p>'+CASE+'</p><textarea id="case" style="min-height:180px" aria-label="Case"></textarea><div class="row"><button class="btn" id="sub">Lever</button></div><div id="fres"></div></div>';
+ app.innerHTML=h;document.getElementById("b").onclick=function(){go("hub")};
+ document.getElementById("sub").onclick=function(){
+  var name=document.getElementById("pname").value.trim();if(!name){document.getElementById("pname").focus();return}
+  var ans=[],sc=0,per=[[0,0],[0,0],[0,0],[0,0]];
+  FINAL.forEach(function(q,qi){var el=document.querySelector('input[name="f'+qi+'"]:checked'),v=el?+el.value:-1;ans.push(v);per[q.t][1]++;if(v===q.ok){sc++;per[q.t][0]++}});
+  var cs=document.getElementById("case").value.trim();
+  var r='<h3>Resultat: '+sc+' av '+FINAL.length+'</h3><table class="res"><tr><th>Tema</th><th>Riktige</th><th></th></tr>';
+  T.forEach(function(t,i){r+='<tr><td>'+t.name+'</td><td>'+per[i][0]+' av '+per[i][1]+'</td><td>'+(per[i][0]<per[i][1]?'<button class="btn sm alt" data-rep="'+i+'">Øv igjen</button>':"✓")+'</td></tr>'});
+  r+='</table><h3>Gjennomgang</h3>';
+  FINAL.forEach(function(q,qi){var okq=ans[qi]===q.ok;r+='<p><b>'+(qi+1)+'. '+(okq?"Riktig":"Feil")+'.</b> '+(okq?"":"Riktig svar: "+q.o[q.ok]+". ")+q.e+'</p>'});
+  var rep="SLUTTKONTROLL: SAKEN STOREVIK\nNavn: "+name+"\nGruppe: "+(S.group||"-")+"\nPoeng: "+sc+" av "+FINAL.length+"\nPer tema: "+T.map(function(t,i){return t.name+" "+per[i][0]+"/"+per[i][1]}).join(", ")+"\n\nCASE-SVAR:\n"+cs;
+  r+='<h3>Din innlevering</h3><pre class="rep">'+esc(rep)+'</pre><div class="row"><button class="btn alt" id="c2">Kopier innleveringen</button><span class="small" id="m2"></span></div><p class="small">Kopier og lever til læreren. Caseoppgaven vurderes av læreren. Du kan øve på temaene du bommet på og ta sluttkontrollen igjen senere.</p>';
+  document.getElementById("fres").innerHTML=r;document.getElementById("sub").disabled=true;
+  document.getElementById("c2").onclick=function(){copyTxt(rep,document.getElementById("m2"))};
+  document.querySelectorAll("[data-rep]").forEach(function(b){b.onclick=function(){S.mode=S.mode||"home";go("topic",+b.dataset.rep)}});
+  document.getElementById("fres").scrollIntoView({behavior:"smooth",block:"start"})}}
+
+function render(){
+ who.textContent=S.group?("GRUPPE: "+S.group.toUpperCase()):"";
+ var n=view.n;
+ if(n==="start")renderStart();else if(n==="setup")renderSetup();else if(n==="hub")renderHub();else if(n==="topic")renderTopic(view.x);else if(n==="teach")renderTeach();else if(n==="felles")renderFelles();else if(n==="final")renderFinal()}
+document.getElementById("home").onclick=function(){go("start")};
+render();
+})();
+</script>
+</body>
+</html>
